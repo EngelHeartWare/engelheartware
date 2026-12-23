@@ -1222,6 +1222,15 @@ video:focus-visible {
     gap: 10px;
   }
 
+  .language-link {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .hero,
   .shell {
     width: min(100% - 36px, var(--content));
@@ -1289,8 +1298,13 @@ video:focus-visible {
     grid-template-columns: 1fr;
   }
 
-  .journey-card {
+  .journey-card,
+  .feature-card {
     min-height: 0;
+  }
+
+  .feature-card {
+    padding: 26px;
   }
 
   .journey-number,

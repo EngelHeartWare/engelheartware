@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Smellfulness — Notice the scents around you</title>
+
+  <meta
+    name="description"
+    content="Smellfulness is the mindful awareness of smells in your everyday environment. Discover a new way to notice, capture and explore the scents around you."
+  />
+
+  <!-- Replace once smellfulness.app is live -->
+  <link rel="canonical" href="https://smellfulness.app/" />
+
+  <meta property="og:title" content="Smellfulness" />
+  <meta
+    property="og:description"
+    content="The mindful awareness of smells in your everyday environment."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smellfulness.app/" />
+
+  <style>
+    :root {
+      --background: #f7f8f4;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: #ffffff;
+      --text: #20241f;
+      --secondary: #697168;
+      --accent: #758d72;
+      --accent-dark: #536851;
+      --accent-soft: #e6ece3;
+      --line: rgba(56, 70, 54, 0.10);
+
+      --radius-small: 18px;
+      --radius: 28px;
+      --radius-large: 40px;
+
+      --shadow:
+        0 24px 70px rgba(54, 65, 51, 0.08),
+        0 3px 12px rgba(54, 65, 51, 0.04);
+
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 85% 4%,
+          rgba(189, 207, 185, 0.30),
+          transparent 27rem
+        ),
+        radial-gradient(
+          circle at 4% 34%,
+          rgba(224, 214, 190, 0.22),
+          transparent 25rem
+        ),
+        var(--background);
+
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 0;
+    }
+
+    .brand {
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--secondary);
+      font-size: 0.92rem;
+    }
+
+    .nav-cta {
+      padding: 10px 17px;
+      background: var(--text);
+      color: white;
+      border-radius: 100px;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 0 120px;
+    }
+
+    .dictionary {
+      max-width: 900px;
+    }
+
+    .word {
+      font-size: clamp(4.6rem, 12vw, 9.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.065em;
+      font-weight: 570;
+      margin: 0;
+    }
+
+    .pronunciation {
+      margin-top: 28px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--secondary);
+    }
+
+    .noun {
+      font-style: italic;
+      margin-left: 7px;
+    }
+
+    .definition {
+      margin: 20px 0 0;
+      max-width: 820px;
+
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 4vw, 3rem);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+
+    .definition-number {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .hero-caption {
+      margin-top: 42px;
+      color: var(--secondary);
+      max-width: 560px;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 100px;
+      font-weight: 580;
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      background: var(--text);
+      color: white;
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.70);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 115px 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent-dark);
+      font-weight: 650;
+      font-size: 0.83rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.3rem, 6vw, 4.8rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+      font-weight: 570;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin: 28px 0 0;
+      color: var(--secondary);
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      line-height: 1.6;
+    }
+
+    /* Concept */
+
+    .concept-card {
+      padding: clamp(32px, 6vw, 70px);
+      border-radius: var(--radius-large);
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(25px);
+    }
+
+    .concept-definition {
+      margin-top: 50px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+    }
+
+    .concept-definition strong {
+      font-size: 1.05rem;
+    }
+
+    .concept-definition p {
+      margin: 0;
+      color: var(--secondary);
+      font-size: 1.07rem;
+    }
+
+    /* Feature grid */
+
+    .features {
+      margin-top: 55px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature {
+      min-height: 290px;
+      padding: 34px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.80);
+      box-shadow: 0 14px 45px rgba(57, 66, 54, 0.05);
+      backdrop-filter: blur(20px);
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      font-size: 1.4rem;
+      margin-bottom: 55px;
+    }
+
+    .feature h3 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.03em;
+    }
+
+    .feature p {
+      margin: 12px 0 0;
+      color: var(--secondary);
+      max-width: 420px;
+    }
+
+    /* Quote section */
+
+    .pause {
+      text-align: center;
+      padding-top: 150px;
+      padding-bottom: 150px;
+    }
+
+    .pause p {
+      margin: 0 auto;
+      max-width: 930px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 6vw, 5rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+
+    .pause span {
+      color: var(--accent);
+    }
+
+    /* Why smell */
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .points {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .point {
+      padding: 27px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .point:first-child {
+      padding-top: 0;
+    }
+
+    .point h3 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .point p {
+      margin: 9px 0 0;
+      color: var(--secondary);
+    }
+
+    /* CTA */
+
+    .cta {
+      text-align: center;
+      padding: 90px 35px;
+      border-radius: var(--radius-large);
+      background: var(--accent-soft);
+    }
+
+    .cta h2 {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta p {
+      margin: 22px auto 34px;
+      max-width: 560px;
+      color: var(--secondary);
+      font-size: 1.1rem;
+    }
+
+    /* About */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: end;
+    }
+
+    .about-copy {
+      color: var(--secondary);
+      max-width: 550px;
+      font-size: 1.05rem;
+    }
+
+    /* Footer */
+
+    footer {
+      padding: 65px 0 45px;
+      color: var(--secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      border-top: 1px solid var(--line);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 760px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 90px 0 90px;
+      }
+
+      section {
+        padding: 85px 0;
+      }
+
+      .concept-definition,
+      .features,
+      .two-column,
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .two-column,
+      .about {
+        gap: 45px;
+      }
+
+      .feature {
+        min-height: 250px;
+      }
+
+      .feature-icon {
+        margin-bottom: 40px;
+      }
+
+      .pause {
+        padding-top: 100px;
+        padding-bottom: 100px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="container">
+    <nav>
+      <a class="brand" href="#">Smellfulness</a>
+
+      <div class="nav-links">
+        <a href="#meaning">Meaning</a>
+        <a href="#app">The app</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#download">Get the app</a>
+      </div>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- Dictionary hero -->
+
+    <section class="hero container">
+
+      <div class="dictionary">
+
+        <h1 class="word">smellfulness</h1>
+
+        <div class="pronunciation">
+          /ˈsmɛl.fəl.nəs/
+          <span class="noun">noun</span>
+        </div>
+
+        <p class="definition">
+          <span class="definition-number">1.</span>
+          the mindful awareness of smells in your everyday environment.
+        </p>
+
+        <p class="hero-caption">
+          A simple practice: breathe, notice, and rediscover a part of
+          everyday life that often passes unnoticed.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#app">
+            Discover Smellfulness
+          </a>
+
+          <a class="button button-secondary" href="#meaning">
+            What does it mean?
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Meaning -->
+
+    <section id="meaning">
+      <div class="container">
+
+        <div class="concept-card">
+
+          <p class="eyebrow">The idea</p>
+
+          <h2>
+            There is always something in the air.
+          </h2>
+
+          <p class="lead">
+            We use the term <strong>Smellfulness</strong> to describe the
+            deliberate, mindful attention to the smells that surround us —
+            from coffee in the morning to rain on the street, a familiar
+            room, a forest, food, flowers, or the air of a new city.
+          </p>
+
+          <div class="concept-definition">
+
+            <strong>Smellfulness</strong>
+
+            <p>
+              Rather than judging, identifying, or testing a smell,
+              smellfulness begins with simply noticing it. It brings
+              olfaction into everyday awareness and invites us to pay
+              attention to an often overlooked part of our environment.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Atmospheric statement -->
+
+    <section class="pause">
+      <div class="container">
+        <p>
+          Your surroundings are not only something you
+          <span>see</span> and <span>hear.</span>
+          They are something you <span>smell.</span>
+        </p>
+      </div>
+    </section>
+
+
+    <!-- App -->
+
+    <section id="app">
+      <div class="container">
+
+        <p class="eyebrow">The Smellfulness app</p>
+
+        <h2>
+          A place to breathe, notice, capture and explore.
+        </h2>
+
+        <p class="lead">
+          Smellfulness turns mindful smell awareness into a gentle everyday
+          practice. There is no score to chase and no perfect nose required.
+          Just moments worth noticing.
+        </p>
+
+
+        <div class="features">
+
+          <article class="feature">
+            <div class="feature-icon">◌</div>
+
+            <h3>Pause & breathe</h3>
+
+            <p>
+              Slow down with guided breathing and bring your attention
+              back to your senses and surroundings.
+            </p>
+          </article>
+
+
+          <article class="feature">
+            <div class="feature-icon">✦</div>
+
+            <h3>Notice a scent</h3>
+
+            <p>
+              Take a moment to consciously explore what is in the air —
+              familiar, unexpected, pleasant or simply interesting.
+            </p>
+          </article>
+
+
+          <article class="feature">
+            <div class="feature-icon">✎</div>
+
+            <h3>Capture the moment</h3>
+
+            <p>
+              Save scents, impressions and memories in your personal
+              smell journal and build a record of everyday olfactory life.
+            </p>
+          </article>
+
+
+          <article class="feature">
+            <div class="feature-icon">⌖</div>
+
+            <h3>Explore your smellscape</h3>
+
+            <p>
+              Connect scents with places and rediscover your environment
+              through its characteristic smells.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- Why smell -->
+
+    <section>
+      <div class="container two-column">
+
+        <div>
+          <p class="eyebrow">Why smell?</p>
+
+          <h2>
+            An overlooked part of everyday experience.
+          </h2>
+        </div>
+
+
+        <div class="points">
+
+          <div class="point">
+            <h3>Always present</h3>
+            <p>
+              Smells are part of almost every environment, even when we
+              rarely stop to consciously notice them.
+            </p>
+          </div>
+
+          <div class="point">
+            <h3>Closely tied to memory</h3>
+            <p>
+              A familiar scent can bring back people, places and moments
+              with striking immediacy.
+            </p>
+          </div>
+
+          <div class="point">
+            <h3>A different way to notice your surroundings</h3>
+            <p>
+              Paying attention to smell can reveal details of familiar
+              places that are easy to miss when attention is dominated
+              by sight and sound.
+            </p>
+          </div>
+
+          <div class="point">
+            <h3>No expertise required</h3>
+            <p>
+              Smellfulness is not about having an exceptional sense of
+              smell or correctly naming aromas. Noticing is enough.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CTA -->
+
+    <section id="download">
+      <div class="container">
+
+        <div class="cta">
+
+          <p class="eyebrow">Coming to iPhone</p>
+
+          <h2>
+            Notice what is in the air.
+          </h2>
+
+          <p>
+            Smellfulness is being created as a new way to explore
+            everyday life through smell, breath and mindful awareness.
+          </p>
+
+          <!-- Replace with App Store link -->
+          <a class="button button-primary" href="#">
+            Coming soon on the App Store
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- About -->
+
+    <section id="about">
+      <div class="container about">
+
+        <div>
+          <p class="eyebrow">About</p>
+
+          <h2>
+            Smellfulness by Engelheartware.
+          </h2>
+        </div>
+
+        <div class="about-copy">
+          <p>
+            Smellfulness is an independent project exploring how digital
+            technology can help bring olfaction into everyday awareness.
+          </p>
+
+          <p>
+            Created by Moritz Engelhardt / Engelheartware.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <div class="container footer-inner">
+
+      <div>
+        © 2026 Engelheartware
+      </div>
+
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Imprint</a>
+        <a href="mailto:hello@smellfulness.app">Contact</a>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
